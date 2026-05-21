@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doc Diff</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <div class="toolbar">
+        <div>
+          <h1>Doc Diff</h1>
+          <p>上传两个文件，生成结构化中文比对报告。</p>
+        </div>
+        <button id="compareBtn" type="button">生成报告</button>
+      </div>
+
+      <form id="compareForm" class="upload-grid">
+        <label class="drop-zone" for="fileA">
+          <span class="slot">原始文件</span>
+          <strong id="nameA">选择文件</strong>
+          <small>.docx、文本、代码、CSV、JSON、Markdown</small>
+          <input id="fileA" name="fileA" type="file" required>
+        </label>
+
+        <label class="drop-zone" for="fileB">
+          <span class="slot">新版文件</span>
+          <strong id="nameB">选择文件</strong>
+          <small>.docx、文本、代码、CSV、JSON、Markdown</small>
+          <input id="fileB" name="fileB" type="file" required>
+        </label>
+      </form>
+
+      <div class="status-row">
+        <div id="status" class="status">等待上传文件</div>
+        <a id="openReport" class="report-link" href="#" target="_blank" rel="noreferrer">打开完整报告</a>
+      </div>
+
+      <div id="metrics" class="metrics" hidden>
+        <div><span>差异</span><strong id="changes">0</strong></div>
+        <div><span>高风险</span><strong id="highRisk">0</strong></div>
+        <div><span>中风险</span><strong id="mediumRisk">0</strong></div>
+        <div><span>模式</span><strong id="mode">-</strong></div>
+      </div>
+    </section>
+
+    <section class="preview">
+      <iframe id="reportFrame" title="比对报告预览"></iframe>
+      <div id="emptyState" class="empty-state">报告会显示在这里</div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
